@@ -286,6 +286,7 @@ function loginGo(b){var u=$('lu').value.trim(),pw=$('lp').value;if(!u||!pw){$('p
 function appLogout(){if(!sure('تخرج من حسابك على الجهاز ده؟'))return;var t=lsGet('tok');
   fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'logout',t:t||''})}).catch(function(){});
   lsSet('tok',null);lsSet('init',null);try{localStorage.removeItem('mh_vc');}catch(e){}VC=null;S.init=null;S.booted=0;closeSheet();var lb=$('lob');if(lb)lb.remove();pairScreen();}
+function devBack(){return '<button class="btn ghost sm" style="margin-bottom:10px" onclick="go(S.tab)">→ رجوع</button>';}
 function renderDevices(){S.cur=renderDevices;$('app').innerHTML=devBack()+'<div class="center"><span class="spin"></span></div>';
   call('devList',{all:realOwner()?1:0}).then(function(d){var x=devBack()+'<div class="card"><h3>📱 التطبيق على الموبايل والكمبيوتر</h3><div class="muted">تقدر تستخدم البوت من تطبيق على الشاشة الرئيسية للموبايل أو متثبت على الكمبيوتر، من غير تليجرام.</div>'+
     (d.url?'<div class="kv" style="margin-top:8px">رابط التطبيق: <b style="direction:ltr;display:inline-block">'+h(d.url)+'</b> <button class="chip" onclick="copy(\''+h(d.url)+'\')">نسخ</button></div>'+
@@ -2487,6 +2488,6 @@ function renderReports(){S.gen=(S.gen||0)+1;S.cur=renderReports;
 
 start();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=92ef357f2a").catch(function(){});</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=44aac11b14").catch(function(){});</script>
 </body>
 </html>
