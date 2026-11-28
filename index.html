@@ -1514,7 +1514,7 @@ function vSuppExp(n,fmt,b){b.disabled=true;var t=b.textContent;b.textContent='�
 var BV='new',BX={},BF={};
 function renderBuy(){S.gen=(S.gen||0)+1;S.cur=renderBuy;
   $('app').innerHTML=(S.tab==='more'?back():'')+'<div class="seg segt">'+[['new','➕ شرا جديد'],['pen','🐂 الحظيرة والدبح'],['ks','🚚 تسليم '+h(S.init.wcust||'أيوب')],['dk','📦 تسليم للفرع'],['slc','💸 مصاريف الدبح'],['rep','📋 تقرير الدبح']].map(function(t){return '<button class="chip '+(BV===t[0]?'on':'')+'" onclick="BV=\''+t[0]+'\';renderBuy()">'+t[1]+'</button>';}).join('')+'</div><div id="bb"><div class="center"><span class="spin"></span></div></div>';
-  if(BV==='ks'){call('ksGet',{}).then(drawKs).catch(fail);return;}
+  if(BV==='ks'){call('ksGet',{m:BF.km||''}).then(drawKs).catch(fail);return;}
   if(BV==='slc'){call('slcGet',{m:BF.sm||''}).then(drawSlc).catch(fail);return;}
   if(BV==='dk'){call('dkGet',{}).then(drawDk).catch(fail);return;}
   if(BV==='rep'){call('headsDay',{d:BF.rd||''}).then(function(r){$('bb').innerHTML='<input type="date" value="'+r.d+'" onchange="BF.rd=this.value;renderBuy()" style="margin-bottom:8px"><div class="card" style="white-space:pre-wrap;line-height:1.7">'+r.html+'</div>';}).catch(fail);return;}
@@ -1561,6 +1561,11 @@ function drawKs(d){KSD=d;var c=h(d.cust||'أيوب');
     return '<div class="card"><div class="sw"><b>🐂 '+h(hd.code)+'</b><span class="muted">'+h(hd.supp||'')+' · دبح '+dayL(hd.kd)+'</span></div>'+
       (hd.ops.length?hd.ops.map(function(o){return '<div class="li" style="padding:6px 0"><div class="grow">'+o.items.map(function(i){return h(i.item)+' '+i.qty+(i.u?' '+h(i.u):'');}).join('، ')+'<div class="muted">'+h(o.time)+' · '+h(o.by)+'</div></div>'+(hd.rcv?'':'<button class="chip" onclick="ksDel('+o.op+')">✕</button>')+'</div>';}).join(''):'<div class="muted">لسه مفيش تسليم من العجل ده.</div>')+
       (hd.rcv?'<div class="kv">📦 اتستلم في الفرع</div>':'<button class="btn sec sm" onclick="ksForm(\''+hd.code+'\')">➕ سجّل تسليم '+c+' من '+h(hd.code)+'</button>')+'</div>';}).join('');
+  var H=d.hist;if(H){var dd={};H.ops.forEach(function(o){(dd[o.d]=dd[o.d]||[]).push(o);});
+    x+='<div class="card"><h3>📒 سجل تسليمات '+c+'</h3><div class="seg">'+H.months.slice(0,12).map(function(m){return '<button class="chip '+(m===H.m?'on':'')+'" onclick="BF.km=\''+m+'\';renderBuy()">'+h(m.slice(5)+'/'+m.slice(0,4))+'</button>';}).join('')+'</div>'+
+      (H.tot.length?'<div class="msec" style="margin-top:6px">إجمالي الشهر</div><div class="muted" style="font-size:14px;line-height:1.9;color:var(--text)">'+H.tot.map(function(t){return h(t.item)+' <b>'+fmtN(t.qty)+'</b>'+(t.u?' '+h(t.u):'');}).join(' · ')+'</div>':'<div class="muted" style="margin-top:6px">مفيش تسليمات في الشهر ده.</div>')+
+      Object.keys(dd).map(function(day){return '<div class="msec">'+dayL(day)+'</div>'+dd[day].map(function(o){return '<div class="li" style="padding:7px 0;border-bottom:1px solid var(--line2)"><div class="grow"><div class="ttl">'+(o.code?h(o.code)+' — ':'')+o.items.map(function(i){return h(i.item)+' '+fmtN(i.qty)+(i.u?' '+h(i.u):'');}).join('، ')+'</div><div class="muted">'+h(o.time)+' · '+h(o.by)+'</div></div></div>';}).join('');}).join('')+
+      ((isOwner()||myRole()==='حسابات')?'<button class="btn ghost" style="margin-top:10px" onclick="AV=\'wh\';WV=\'wc\';S.cashView=0;renderClose()">📒 كشف الحساب والتسعير</button>':'')+'</div>';}
   $('bb').innerHTML=x; if(KSC){var k=KSC;KSC='';if(d.heads.some(function(z){return z.code===k&&!z.rcv;}))ksForm(k);}}
 function ksForm(code){KSF={};var d=KSD;
   var s='<h3>🚚 تسليم '+h(d.cust||'أيوب')+' — عجل '+h(code)+'</h3><div class="muted">اكتب اللي اتسلم من العجل ده بس، والباقي سيبه فاضي.</div>'+
@@ -2768,6 +2773,6 @@ function renderReports(){S.gen=(S.gen||0)+1;S.cur=renderReports;
 
 start();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=c1da4f7464").catch(function(){});</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=5215d7760f").catch(function(){});</script>
 </body>
 </html>
