@@ -1103,6 +1103,7 @@ function renderMore(){S.gen=(S.gen||0)+1;S.cur=renderMore;
     if(own){add('📋 الشغل اليومي','renderReports()','📊','التقارير','');add('📋 الشغل اليومي','renderPrices()','🏷️','الأسعار','');}}
   // العجول والدبح: كل شاشة مربع لوحدها
   if(has('buy')||(OWNMORE&&S.init.buy)){var bo=has('buy')?"go('buy')":'renderBuy()';[['new','➕','شرا جديد'],['pen','🐂','الحظيرة والدبح'],['ks','🚚','تسليم '+(S.init.wcust||'أيوب')],['dk','📦','تسليم للفرع'],['slc','💸','مصاريف الدبح'],['rep','📋','تقرير الدبح']].forEach(function(z){add('🐂 العجول والدبح',"BV='"+z[0]+"';"+bo,z[1],h(z[2]),'');});}
+  if(own||myRole()==='حسابات')add('🐂 العجول والدبح',"AV='wh';WV='wc';S.cashView=0;"+(has('close')?"go('close')":'renderClose()'),'📒','كشف حساب '+h(S.init.wcust||'أيوب'),'');
   // الخزنة: الأرصدة + كل شاشة جواها
   if(has('vault')||(OWNMORE&&S.init.vault)){var vo=has('vault')?"go('vault')":'renderVault()';add('🏦 الخزنة',"VV='mv';"+vo,'🏦','الأرصدة والحركات','');[['rec','📥','اليوميات'],['sup','🐂','الموردين'],['ex','📤','تصدير']].concat(own||myRole()==='حسابات'?[['set','⚙️','القفل والإعدادات']]:[]).forEach(function(z){add('🏦 الخزنة',"VV='"+z[0]+"';"+vo+";setTimeout(function(){var e=document.querySelector('.segt .chip.on');if(e)e.scrollIntoView({block:'start'});},900)",z[1],z[2],'');});}
   if(OWNMORE){add('👥 الموظفين','renderStaff()','👥','الموظفين',c.joins);if(own){add('👥 الموظفين',"go('pay')",'💳','المرتبات','');add('👥 الموظفين','renderReq()','📝','طلبات الموظفين',c.req);add('👥 الموظفين',"renderBrs('c')",'💵','العهدة','');add('👥 الموظفين',"renderBrs('p')",'⚠️','المخالفات',c.pen);add('👥 الموظفين',"renderBrs('l')",'📝','الأذونات','');add('📞 خدمة العملاء','renderEval()','🕵️','تقييمات خدمة العملاء','');}
@@ -2767,6 +2768,6 @@ function renderReports(){S.gen=(S.gen||0)+1;S.cur=renderReports;
 
 start();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=2fd29b05f5").catch(function(){});</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=c1da4f7464").catch(function(){});</script>
 </body>
 </html>
