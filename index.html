@@ -1563,7 +1563,10 @@ function drawKs(d){KSD=d;var c=h(d.cust||'أيوب');
       (hd.rcv?'<div class="kv">📦 اتستلم في الفرع</div>':'<button class="btn sec sm" onclick="ksForm(\''+hd.code+'\')">➕ سجّل تسليم '+c+' من '+h(hd.code)+'</button>')+'</div>';}).join('');
   var H=d.hist;if(H){var dd={};H.ops.forEach(function(o){(dd[o.d]=dd[o.d]||[]).push(o);});
     x+='<div class="card"><h3>📒 سجل تسليمات '+c+'</h3><div class="seg">'+H.months.slice(0,12).map(function(m){return '<button class="chip '+(m===H.m?'on':'')+'" onclick="BF.km=\''+m+'\';renderBuy()">'+h(m.slice(5)+'/'+m.slice(0,4))+'</button>';}).join('')+'</div>'+
-      (H.tot.length?'<div class="msec" style="margin-top:6px">إجمالي الشهر</div><div class="muted" style="font-size:14px;line-height:1.9;color:var(--text)">'+H.tot.map(function(t){return h(t.item)+' <b>'+fmtN(t.qty)+'</b>'+(t.u?' '+h(t.u):'');}).join(' · ')+'</div>':'<div class="muted" style="margin-top:6px">مفيش تسليمات في الشهر ده.</div>')+
+      (H.tot.length?'<div class="msec" style="margin-top:6px">إجمالي الشهر'+(H.fin?(H.est||H.miss?' — حسبة تقريبية':' — بالأسعار النهائية'):'')+'</div>'+(H.fin?
+        '<table class="acct"><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>القيمة</th></tr>'+H.tot.map(function(t){return '<tr><td>'+h(t.item)+'</td><td>'+fmtN(t.qty)+(t.u&&t.u!=='جنيه'?' '+h(t.u):'')+'</td><td>'+(t.u==='جنيه'?'—':t.p==null?'<span style="color:var(--bad)">مفيش سعر</span>':mny(t.p)+(t.est?' <span class="muted" style="font-size:11px">تقريبي</span>':''))+'</td><td>'+(t.v==null?'—':mny(t.v))+'</td></tr>';}).join('')+'<tr><td><b>الإجمالي</b></td><td></td><td></td><td><b>'+mny(H.sum)+'</b></td></tr></table>'+
+        ((H.est||H.miss)?'<div class="muted" style="font-size:12.5px;margin-top:4px">'+(H.est?'الأسعار المكتوب جنبها «تقريبي» من آخر شهر اتسعّر أو السعر المبدئي، لحد ما تحط السعر النهائي آخر الشهر. ':'')+(H.miss?'فيه '+H.miss+' صنف ملوش سعر خالص ومش داخل في الإجمالي.':'')+'</div>':'')
+        :'<div class="muted" style="font-size:14px;line-height:1.9;color:var(--text)">'+H.tot.map(function(t){return h(t.item)+' <b>'+fmtN(t.qty)+'</b>'+(t.u?' '+h(t.u):'');}).join(' · ')+'</div>'):'<div class="muted" style="margin-top:6px">مفيش تسليمات في الشهر ده.</div>')+
       Object.keys(dd).map(function(day){return '<div class="msec">'+dayL(day)+'</div>'+dd[day].map(function(o){return '<div class="li" style="padding:7px 0;border-bottom:1px solid var(--line2)"><div class="grow"><div class="ttl">'+(o.code?h(o.code)+' — ':'')+o.items.map(function(i){return h(i.item)+' '+fmtN(i.qty)+(i.u?' '+h(i.u):'');}).join('، ')+'</div><div class="muted">'+h(o.time)+' · '+h(o.by)+'</div></div></div>';}).join('');}).join('')+
       ((isOwner()||myRole()==='حسابات')?'<button class="btn ghost" style="margin-top:10px" onclick="AV=\'wh\';WV=\'wc\';S.cashView=0;renderClose()">📒 كشف الحساب والتسعير</button>':'')+'</div>';}
   $('bb').innerHTML=x; if(KSC){var k=KSC;KSC='';if(d.heads.some(function(z){return z.code===k&&!z.rcv;}))ksForm(k);}}
@@ -2773,6 +2776,6 @@ function renderReports(){S.gen=(S.gen||0)+1;S.cur=renderReports;
 
 start();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=5215d7760f").catch(function(){});</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=a1d4c4b32e").catch(function(){});</script>
 </body>
 </html>
