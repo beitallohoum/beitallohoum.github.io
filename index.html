@@ -491,7 +491,7 @@ function rawCall2(action,payload,tries){
   });
 }
 // ===== 📱 التطبيق: نفس الصفحة بتشتغل بره تليجرام لما تتفتح من رابط التطبيق =====
-var API_URL="https://script.google.com/macros/s/AKfycbytusBT8ldYKUhH4xeWCHBmNg1_cnIhd1f0nbUb2wZssJOGAj_KA1GtO1v72Ka4tWs/exec",IS_APP=!(window.google&&google.script)&&/^https:/.test(API_URL);
+var API_URL="https://beit.68-183-209-56.sslip.io/beit/exec",IS_APP=!(window.google&&google.script)&&/^https:/.test(API_URL);
 function devName(){var u=navigator.userAgent||'';return /iPhone/.test(u)?'آيفون':/iPad/.test(u)?'آيباد':/Android/.test(u)?'أندرويد':/Windows/.test(u)?'كمبيوتر ويندوز':/Mac/.test(u)?'ماك':'جهاز';}
 function pairScreen(msg){$('nav').style.display='none';$('who').innerHTML='';var av=$('av');if(av){av.textContent='';av.onclick=null;av.style.visibility='hidden';}
   themeIcon();document.body.classList.add('out');$('app').innerHTML='<div class="login"><div class="hero"><div class="lm" style="margin:0 auto 14px">'+(window.BRAND_MK||'')+'</div><h2>بيت اللحوم</h2><div class="sub">دخول الموظفين</div></div><div class="card">'+(msg?'<div class="note">'+h(msg)+'</div>':'')+
@@ -2793,6 +2793,6 @@ function renderReports(){S.gen=(S.gen||0)+1;S.cur=renderReports;
 
 start();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=81b4e0a7b3").catch(function(){});</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=f945aaaac3").catch(function(){});</script>
 </body>
 </html>
